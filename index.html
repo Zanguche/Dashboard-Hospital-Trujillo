@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Validación de EETT (RUHA)</title>
+  <meta name="description" content="Panel público de seguimiento de validación de especificaciones técnicas de equipamiento hospitalario." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Estado de carga / error -->
+  <div id="estado-carga" class="estado-carga">
+    <div class="pulso" aria-hidden="true"></div>
+    <p id="estado-texto">Conectando con la base de datos…</p>
+  </div>
+
+  <div id="app" hidden>
+    <!-- Encabezado -->
+    <header class="cabecera">
+      <div class="cabecera-marca">
+        <span class="eyebrow">Panel de control · Contrato NEC4</span>
+        <h1 id="titulo">Validación de EETT — RUHA</h1>
+        <p id="subtitulo" class="subtitulo">Seguimiento de revisión de especificaciones técnicas</p>
+      </div>
+      <div class="cabecera-meta">
+        <span class="sello" id="sello-actualizado">—</span>
+        <span class="sello-sec">Lectura pública · solo consulta</span>
+      </div>
+    </header>
+
+    <!-- SIGNATURE: barra de pulso del proyecto -->
+    <section class="pulso-proyecto" aria-label="Estado global de validación">
+      <div class="pulso-cifra">
+        <span class="numero" id="kpi-total">—</span>
+        <span class="numero-label">EETT cargadas</span>
+      </div>
+      <div class="pulso-barra-wrap">
+        <div class="pulso-barra" id="barra-estado"></div>
+        <div class="pulso-leyenda" id="leyenda-estado"></div>
+      </div>
+    </section>
+
+    <!-- KPIs -->
+    <section class="kpis" id="grid-kpis" aria-label="Indicadores globales"></section>
+
+    <!-- Bloque de gráficos -->
+    <section class="bloque-graficos">
+      <article class="tarjeta">
+        <h2 class="t-titulo"><span class="t-num">01</span> Distribución por estado</h2>
+        <div class="grafico-wrap"><canvas id="g-estado"></canvas></div>
+      </article>
+      <article class="tarjeta">
+        <h2 class="t-titulo"><span class="t-num">02</span> Volumen por tipo de equipo</h2>
+        <div class="grafico-wrap"><canvas id="g-tipo"></canvas></div>
+      </article>
+    </section>
+
+    <!-- Avance por dimensión -->
+    <section class="bloque-tablas">
+      <article class="tarjeta">
+        <h2 class="t-titulo"><span class="t-num">03</span> Avance por nivel de prioridad</h2>
+        <div id="tabla-nivel" class="tabla-avance"></div>
+      </article>
+      <article class="tarjeta">
+        <h2 class="t-titulo"><span class="t-num">04</span> Avance por especialidad de coordinación</h2>
+        <div id="tabla-especialidad" class="tabla-avance"></div>
+      </article>
+      <article class="tarjeta">
+        <h2 class="t-titulo"><span class="t-num">05</span> Avance por revisor</h2>
+        <div id="tabla-revisor" class="tabla-avance"></div>
+      </article>
+    </section>
+
+    <!-- Detalle filtrable -->
+    <section class="tarjeta detalle">
+      <div class="detalle-cabecera">
+        <h2 class="t-titulo"><span class="t-num">06</span> Detalle de equipos</h2>
+        <div class="filtros">
+          <input type="search" id="f-busqueda" placeholder="Buscar por código o descripción…" aria-label="Buscar" />
+          <select id="f-estado" aria-label="Filtrar por estado"></select>
+          <select id="f-tipo" aria-label="Filtrar por tipo"></select>
+          <select id="f-nivel" aria-label="Filtrar por nivel de prioridad"></select>
+        </div>
+      </div>
+      <div class="tabla-scroll">
+        <table class="tabla-detalle">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Descripción</th>
+              <th>Tipo</th>
+              <th class="num">Cant.</th>
+              <th>Nivel</th>
+              <th>Especialidad</th>
+              <th>Asignado</th>
+              <th>Estado</th>
+              <th>EETT</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-detalle"></tbody>
+        </table>
+      </div>
+      <p class="conteo-filas" id="conteo-filas"></p>
+    </section>
+
+    <footer class="pie">
+      <span>Datos sincronizados desde Google Sheets vía Supabase.</span>
+      <span class="pie-sec" id="pie-fuente">—</span>
+    </footer>
+  </div>
+
+  <!-- Librerías (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
